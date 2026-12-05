@@ -125,6 +125,19 @@
   .msg.in{background:#1c1c1c;color:#ddd;align-self:flex-start}
   .msg.out{background:var(--white);color:var(--black);align-self:flex-end}
 
+
+  /* demo video */
+  .demo{display:grid;grid-template-columns:1fr auto;gap:80px;align-items:center}
+  .phone{width:300px;border-radius:44px;border:10px solid #1f1f1f;background:#000;overflow:hidden;box-shadow:0 40px 100px rgba(0,0,0,.7),0 0 0 1px #333}
+  .phone video{display:block;width:100%;height:auto}
+  .tl{list-style:none;border-top:1px solid var(--line-d);max-width:520px}
+  .tl li{display:grid;grid-template-columns:70px 1fr;gap:16px;padding:18px 0;border-bottom:1px solid var(--line-d);cursor:pointer;transition:color .2s;color:#9a9a9a}
+  .tl li:hover,.tl li.on{color:var(--white)}
+  .tl li .t{font-family:var(--mono);font-size:13px;color:#5e5e5e;padding-top:3px}
+  .tl li.on .t{color:var(--white)}
+  .tl b{display:block;color:inherit;font-size:17px;margin-bottom:2px}
+  @media (max-width:900px){.demo{grid-template-columns:1fr;gap:48px}.phone{margin:0 auto;width:260px}}
+
   /* process */
   .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line-d);border:1px solid var(--line-d)}
   .step{background:var(--black);padding:36px 28px 44px}
@@ -186,6 +199,7 @@
     <nav class="nav-r">
       <a href="#xizmatlar" data-uz="Xizmatlar" data-ru="Услуги">Xizmatlar</a>
       <a href="#ishlar" data-uz="Ishlar" data-ru="Работы">Ishlar</a>
+      <a href="#demo">Demo</a>
       <a href="#savollar" data-uz="Savollar" data-ru="Вопросы">Savollar</a>
       <a href="#aloqa" data-uz="Aloqa" data-ru="Контакты">Aloqa</a>
       <div class="lang">
@@ -357,6 +371,33 @@
   </div>
 </section>
 
+<!-- DEMO VIDEO -->
+<section id="demo" class="dark">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div>
+        <div class="label">[ 03.1 // DEMO ]</div>
+        <h2 data-uz="Jonli namoyish" data-ru="Живая демонстрация">Jonli namoyish</h2>
+      </div>
+      <p data-uz="Savdo bot 44 soniyada: mahsulot qo'shishdan kunlik hisobotgacha. Qadamni bosing, video o'sha joyga o'tadi."
+         data-ru="Бот продаж за 44 секунды: от добавления товара до отчёта за день. Нажмите на шаг — видео перейдёт туда.">Savdo bot 44 soniyada: mahsulot qo'shishdan kunlik hisobotgacha. Qadamni bosing, video o'sha joyga o'tadi.</p>
+    </div>
+    <div class="demo rv">
+      <ol class="tl" id="tl">
+        <li data-t="0"><span class="t">00:00</span><div><b data-uz="Mahsulot qo'shish" data-ru="Добавление товара">Mahsulot qo'shish</b><span data-uz="Nomi va narxi — 10 soniyada" data-ru="Название и цена — за 10 секунд">Nomi va narxi — 10 soniyada</span></div></li>
+        <li data-t="16"><span class="t">00:16</span><div><b data-uz="Omborga kirim" data-ru="Приход на склад">Omborga kirim</b><span data-uz="Qoldiq avtomatik yangilanadi" data-ru="Остаток обновляется автоматически">Qoldiq avtomatik yangilanadi</span></div></li>
+        <li data-t="24"><span class="t">00:24</span><div><b data-uz="Sotuv" data-ru="Продажа">Sotuv</b><span data-uz="Summa va qoldiq darhol chiqadi" data-ru="Сумма и остаток — сразу">Summa va qoldiq darhol chiqadi</span></div></li>
+        <li data-t="32"><span class="t">00:32</span><div><b data-uz="Himoya" data-ru="Защита">Himoya</b><span data-uz="Omborda yo'q mahsulotni sotib bo'lmaydi" data-ru="Нельзя продать то, чего нет на складе">Omborda yo'q mahsulotni sotib bo'lmaydi</span></div></li>
+        <li data-t="36"><span class="t">00:36</span><div><b data-uz="Xodim sotdi — egasiga xabar" data-ru="Продал сотрудник — владельцу уведомление">Xodim sotdi — egasiga xabar</b><span data-uz="Boshqa telefondan qilingan sotuv" data-ru="Продажа с другого телефона">Boshqa telefondan qilingan sotuv</span></div></li>
+        <li data-t="40"><span class="t">00:40</span><div><b data-uz="Kunlik hisobot" data-ru="Отчёт за день">Kunlik hisobot</b><span data-uz="Jami tushum bir tugmada" data-ru="Вся выручка одной кнопкой">Jami tushum bir tugmada</span></div></li>
+      </ol>
+      <div class="phone">
+        <video id="dv" src="video/savdo-bot-demo.mp4" poster="video/savdo-bot-poster.jpg" autoplay muted loop playsinline preload="metadata"></video>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- PROCESS -->
 <section class="dark">
   <div class="wrap">
@@ -474,6 +515,16 @@
     if (ci >= t.length) { li++; ci = 0; setTimeout(type, 420); } else setTimeout(type, 28 + Math.random() * 40);
   }
   setTimeout(type, 600);
+
+
+  // demo timeline
+  var dv = document.getElementById('dv'), tl = document.querySelectorAll('#tl li');
+  tl.forEach(function (li) { li.addEventListener('click', function () { dv.currentTime = +li.dataset.t; dv.play(); }); });
+  if (dv) dv.addEventListener('timeupdate', function () {
+    var t = dv.currentTime, cur = 0;
+    tl.forEach(function (li, i) { if (t >= +li.dataset.t) cur = i; });
+    tl.forEach(function (li, i) { li.classList.toggle('on', i === cur); });
+  });
 
   // language
   function setLang(lang) {
